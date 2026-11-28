@@ -142,6 +142,7 @@ Ao finalizar essa experiência, espero que você consiga:
 - Compreender a importância do pré-processamento dos dados.
 - Desenvolver e avaliar modelos preditivos.
 - Interpretar métricas e resultados de forma crítica.
+- Entender como monitorar um modelo em produção e identificar mudanças nos dados e no desempenho.
 - Conhecer possibilidades de integração entre Machine Learning e IA Generativa.
 - Desenvolver um olhar mais analítico sobre problemas de negócio.
 
@@ -162,9 +163,29 @@ CRISP-DM organiza projetos de Ciência de Dados em seis etapas: entendimento do 
 - Registrar experimentos e decisões facilita a comunicação e a manutenção do projeto.
 - O CRISP-DM orienta o trabalho, mas suas etapas podem ser adaptadas ao contexto.
 
+### 📊 Holdout: divisão entre treino e teste
+
+Holdout é uma forma de separar os dados em conjuntos distintos para treinar e avaliar um modelo. Neste projeto, usamos uma divisão de **80% para treino e 20% para teste**: o modelo aprende com os dados de treino, enquanto os dados de teste ficam reservados para avaliar seu desempenho em exemplos que ele não viu durante o treinamento.
+
+No notebook, essa divisão é feita com `train_test_split`:
+
+```python
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+```
+
+`test_size=0.2` reserva 20% dos dados para teste, e `random_state=42` torna a divisão reproduzível. O pré-processamento também é ajustado apenas com os dados de treino (`fit_transform`) e aplicado aos dados de teste com `transform`, evitando que informações do teste influenciem o treinamento. Se for necessário ajustar hiperparâmetros, use validação ou validação cruzada nos dados de treino e mantenha o conjunto de teste reservado para a avaliação final.
+
 ### ⚠️ Data leakage (vazamento de dados)
 
 Data leakage acontece quando o modelo usa informações do futuro para prever um comportamento, dados que não estariam disponíveis no momento da previsão. Isso pode fazer os resultados parecerem melhores do que realmente são. Para evitar esse problema, use apenas informações que seriam conhecidas no presente, no instante em que a previsão será feita.
+
+### 🔄 Data drift e monitoramento do modelo
+
+Depois que um modelo entra em produção, o trabalho continua. Os dados recebidos podem mudar ao longo do tempo: essa mudança na distribuição das variáveis de entrada é chamada de **data drift**. Também é importante acompanhar se as métricas de desempenho do modelo, como precisão, recall ou erro, pioram à medida que novos resultados reais ficam disponíveis.
+
+Um processo de monitoramento pode comparar a distribuição dos dados atuais com a distribuição observada no treinamento e acompanhar métricas de qualidade e indicadores do negócio. Se houver mudanças relevantes, investigue a causa e avalie o impacto antes de agir: pode ser necessário ajustar o pipeline, retreinar o modelo com dados mais recentes ou testar outro modelo. O novo modelo deve ser validado e comparado com a versão atual antes de substituí-la; drift, por si só, não significa que uma troca é sempre necessária.
 
 ---
 
