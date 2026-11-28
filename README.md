@@ -162,6 +162,10 @@ CRISP-DM organiza projetos de Ciência de Dados em seis etapas: entendimento do 
 - Registrar experimentos e decisões facilita a comunicação e a manutenção do projeto.
 - O CRISP-DM orienta o trabalho, mas suas etapas podem ser adaptadas ao contexto.
 
+### ⚠️ Data leakage (vazamento de dados)
+
+Data leakage acontece quando o modelo usa informações do futuro para prever um comportamento, dados que não estariam disponíveis no momento da previsão. Isso pode fazer os resultados parecerem melhores do que realmente são. Para evitar esse problema, use apenas informações que seriam conhecidas no presente, no instante em que a previsão será feita.
+
 ---
 
 ## 💙 Para quem é esse projeto?
