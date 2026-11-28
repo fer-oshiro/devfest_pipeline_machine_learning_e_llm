@@ -147,6 +147,21 @@ Ao finalizar essa experiência, espero que você consiga:
 
 Mais importante do que decorar códigos é desenvolver o raciocínio de uma pessoa cientista de dados.
 
+## 🔄 CRISP-DM
+
+CRISP-DM organiza projetos de Ciência de Dados em seis etapas: entendimento do negócio, compreensão e preparação dos dados, modelagem, avaliação e implantação.
+
+- **Entendimento do negócio:** define o problema, os objetivos e os critérios de sucesso.
+- **Compreensão dos dados:** coleta e explora os dados, avaliando sua qualidade e relevância.
+- **Preparação dos dados:** limpa e transforma os dados para torná-los adequados à análise.
+- **Modelagem:** seleciona técnicas e treina modelos para responder ao problema.
+- **Avaliação:** verifica o desempenho do modelo e se os resultados atendem aos objetivos.
+- **Implantação:** disponibiliza a solução e acompanha seu funcionamento no contexto real.
+- O processo é iterativo: uma etapa pode levar a revisitar decisões anteriores.
+- Os objetivos do negócio ajudam a escolher dados, métodos e métricas apropriados.
+- Registrar experimentos e decisões facilita a comunicação e a manutenção do projeto.
+- O CRISP-DM orienta o trabalho, mas suas etapas podem ser adaptadas ao contexto.
+
 ---
 
 ## 💙 Para quem é esse projeto?
